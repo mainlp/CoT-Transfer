@@ -24,6 +24,14 @@ software/
 scripts/                 End-to-end experiment launchers
 ```
 
+## Datasets
+
+- [AIME 2024–2026](https://huggingface.co/datasets/MathArena): MathArena AIME datasets
+- [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro)
+- [ZebraLogicBench](https://huggingface.co/datasets/allenai/ZebraLogicBench)
+
+MMLU-Pro and ZebraLogicBench are loaded automatically from Hugging Face. AIME is also loaded automatically from the six MathArena datasets when the local file under `software/data/` is absent.
+
 ## Setup
 
 The project requires Python 3.12, CUDA, and local access to the selected model checkpoints. With `uv` installed:

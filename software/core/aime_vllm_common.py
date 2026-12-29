@@ -13,6 +13,15 @@ DEFAULT_DATASET_NAME = str(
 DEFAULT_DATASET_SPLIT = "train"
 DEFAULT_CONFIG_PATH = REASONING_ROOT / "configs" / "sampling_params_by_model.json"
 
+MATHARENA_AIME_DATASETS = {
+    (2024, "I"): "MathArena/aime_2024_I",
+    (2024, "II"): "MathArena/aime_2024_II",
+    (2025, "I"): "MathArena/aime_2025",
+    (2025, "II"): "MathArena/aime_2025",
+    (2026, "I"): "MathArena/aime_2026",
+    (2026, "II"): "MathArena/aime_2026",
+}
+
 
 # Chat-template / reasoning-prefill behavior by model family.
 #
@@ -87,6 +96,30 @@ def resolve_path_from_root(path: str) -> str:
     if candidate.is_absolute():
         return str(candidate)
     return str(REASONING_ROOT / candidate)
+
+
+def load_matharena_aime_records() -> List[Dict[str, Any]]:
+    """Load and combine AIME 2024-I through 2026-II from Hugging Face."""
+    from datasets import load_dataset
+
+    records: List[Dict[str, Any]] = []
+    for (year, exam), dataset_name in MATHARENA_AIME_DATASETS.items():
+        rows = list(load_dataset(dataset_name, split="train"))
+        if year >= 2025:
+            start = 0 if exam == "I" else 15
+            rows = rows[start : start + 15]
+        for problem_idx, row in enumerate(rows, start=1):
+            records.append(
+                {
+                    "id": len(records) + 1,
+                    "source_year": year,
+                    "source_exam": exam,
+                    "source_problem_id": problem_idx,
+                    "problem": row["problem"],
+                    "answer": row["answer"],
+                }
+            )
+    return records
 
 
 def resolve_existing_path(path: str) -> Optional[str]:
@@ -190,9 +223,13 @@ def load_data_records(
     if local_dataset_path:
         resolved_path = Path(resolve_path_from_root(local_dataset_path))
         if not resolved_path.exists():
-            raise FileNotFoundError(f"Dataset path does not exist: {resolved_path}")
+            default_path = Path(DEFAULT_DATASET_NAME)
+            if resolved_path == default_path:
+                raw_records = load_matharena_aime_records()
+            else:
+                raise FileNotFoundError(f"Dataset path does not exist: {resolved_path}")
 
-        if resolved_path.suffix == ".jsonl":
+        elif resolved_path.suffix == ".jsonl":
             with resolved_path.open("r", encoding="utf-8") as handle:
                 raw_records = [json.loads(line) for line in handle if line.strip()]
         elif resolved_path.suffix == ".json":
