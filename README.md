@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cross-Model Reasoning Transfer
 
 Code for *[Reasoning that Travels: Dissecting How Chain-of-Thought Transfers Across Models](https://arxiv.org/abs/2605.28913)*.
