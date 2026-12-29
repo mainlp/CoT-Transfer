@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-# Cross-Model Reasoning Transfer
+# CoT-Transfer
 
-Code for *[Reasoning that Travels: Dissecting How Chain-of-Thought Transfers Across Models](https://arxiv.org/abs/2605.28913)*.
+Implementation and outputs for *Reasoning that Travels: Dissecting How Chain-of-Thought Transfers Across Models*.
 
 The experiments study how provider-generated reasoning traces transfer across models. A provider first generates a complete trace; cumulative prefixes of that trace are then given to a receiver for either direct answer elicitation or continued reasoning.
 
@@ -60,11 +59,23 @@ The receiver is given a provider prefix and may continue reasoning before produc
 ## Citation
 
 ```bibtex
-@article{cheng2026reasoning,
-  title         = {Reasoning that Travels: Dissecting How Chain-of-Thought Transfers Across Models},
-  author        = {Cheng, Xinyuan and Chen, Beiduo and Mondorf, Philipp and Plank, Barbara},
-  journal       = {arXiv preprint arXiv:2605.28913},
-  year          = {2026},
-  url           = {https://arxiv.org/abs/2605.28913}
+@article{DBLP:journals/corr/abs-2605-28913,
+  author       = {Xinyuan Cheng and
+                  Beiduo Chen and
+                  Philipp Mondorf and
+                  Barbara Plank},
+  title        = {Reasoning that Travels: Dissecting How Chain-of-Thought Transfers
+                  Across Models},
+  journal      = {CoRR},
+  volume       = {abs/2605.28913},
+  year         = {2026},
+  url          = {https://doi.org/10.48550/arXiv.2605.28913},
+  doi          = {10.48550/ARXIV.2605.28913},
+  eprinttype   = {arXiv},
+  eprint       = {2605.28913},
+  timestamp    = {Sun, 14 Jun 2026 17:03:14 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2605-28913.bib},
+  bibsource    = {dblp computer science bibliography,
+                  https://dblp.org}
 }
 ```
